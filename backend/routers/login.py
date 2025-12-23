@@ -21,13 +21,13 @@ async def login_user(user_data: AuthSchema,
         login = user_data.login,
         passwd = user_data.passwd,
     )
-
     if check is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Неверный логин или пароль",
-
         )
+
+    
     access_token = create_access_token(
         {"sub": str(check.id)},
     )
