@@ -4,7 +4,7 @@ from core.models import User
 
 router = APIRouter(prefix="/me", tags=["Auth"])
 
-@router.get('/users', summary = "Проверка состояния пользователя")
+@router.get("")
 async def get_me(current_user: User = Depends(get_current_user)):
     return {
         "id": current_user.id,

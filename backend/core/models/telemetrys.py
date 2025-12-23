@@ -16,10 +16,9 @@ class Telemetry(Base):
         ForeignKey("flights.id"),
         nullable=False
     )
+    timestamp_telemetry: Mapped[datetime] = mapped_column(server_default=func.now())
     altitude: Mapped[int] = mapped_column(nullable=False)
     speed: Mapped[int] = mapped_column(nullable=False)
-    timestamp_telemetry: Mapped[datetime] = mapped_column(server_default=func.now())
-    
 
     # Связи - прием
     flight: Mapped["Flight"] = relationship(back_populates="telemetrys")  # Прием id из таблицы flights.py
