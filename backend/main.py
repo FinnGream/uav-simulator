@@ -8,8 +8,7 @@ app=FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000",
-                   "http://localhost:3001",
+    allow_origins=["http://localhost:3001",
                    "http://localhost:8000"],  # React порт
     allow_credentials=True,
     allow_methods=["*"],

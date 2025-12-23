@@ -10,8 +10,6 @@ from alembic import context
 from core.config import settings
 from core.models import Base
 
-
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -20,7 +18,6 @@ config = context.config
 # This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
-
 
 target_metadata = Base.metadata
 config.set_main_option("sqlalchemy.url", str(settings.db.url))
@@ -33,6 +30,7 @@ config.set_main_option("sqlalchemy.url", str(settings.db.url))
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
+
 
 
 def run_migrations_offline() -> None:
