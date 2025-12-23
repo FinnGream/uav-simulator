@@ -13,7 +13,6 @@ if TYPE_CHECKING:
     from .analytics_results import Analytics_Result
     from .reports import Report
 
-
 class Flight(Base):
     __tablename__ = "flights"  # Название таблицы
 
@@ -29,6 +28,7 @@ class Flight(Base):
     start_time: Mapped[datetime | None]
     end_time: Mapped[datetime | None]
     description: Mapped[str] = mapped_column(nullable=True, default="")
+    total_time: Mapped[datetime | None]
 
     # Связи - прием
     user: Mapped["User"] = relationship(back_populates="flights")  # Прием id из таблицы users.py
